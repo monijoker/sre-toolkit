@@ -9,15 +9,21 @@ type Budget struct {
 	Remaining float64 // fraction of budget left, 1.0 = untouched
 }
 
-// Calculate is a first sketch, numbers are not verified yet.
+// Calculate returns the error budget for the given SLO target (in percent),
+// total number of requests and number of failed requests in the window.
+// Remaining goes below zero when the budget is overspent.
 func Calculate(target, total, errors float64) Budget {
 	allowed := total * (1 - target/100)
 	b := Budget{Target: target, Total: total, Errors: errors, Allowed: allowed}
 	if total == 0 {
+		// no traffic, nothing burned
 		b.Remaining = 1
 		return b
 	}
-	// FIXME: double check this
-	b.Remaining = 1 - errors/total
+	if allowed <= 0 {
+		b.Remaining = 0
+		return b
+	}
+	b.Remaining = (allowed - errors) / allowed
 	return b
 }
