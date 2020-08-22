@@ -32,10 +32,16 @@ Requires Go 1.13+.
 
 Example output:
 
-    target:    99.900%
-    requests:  1204331
-    errors:    512 (allowed 1204)
-    remaining: 57.5%
+    default                  target 99.900%  errors 512 / 1204 allowed  budget left 57.5%
+
+### Config file
+
+Several SLOs can be checked at once from a yaml file, see
+[`slo.example.yaml`](slo.example.yaml):
+
+    ./sre-toolkit -config slo.example.yaml
+
+Flags other than `-config` are ignored when a config file is given.
 
 ## TODO
 
