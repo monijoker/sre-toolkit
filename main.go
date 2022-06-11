@@ -22,6 +22,7 @@ func main() {
 	errorsQ := flag.String("errors", "", "PromQL for failed requests ($window is replaced)")
 	flag.Parse()
 
+	// either a config file with several SLOs, or a single SLO from flags
 	var cfg *config.Config
 	if *cfgPath != "" {
 		var err error
@@ -63,6 +64,7 @@ func main() {
 	}
 }
 
+// check runs both queries for one SLO and calculates its budget.
 func check(ctx context.Context, c *prom.Client, s config.SLO) (slo.Budget, error) {
 	if s.Target <= 0 || s.Target >= 100 {
 		return slo.Budget{}, fmt.Errorf("target must be between 0 and 100")
