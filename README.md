@@ -17,7 +17,7 @@ requests over the SLO window) and prints how much of the error budget is left:
 
     go build -o sre-toolkit .
 
-Requires Go 1.13+.
+Requires Go 1.22+.
 
 ## Usage
 
